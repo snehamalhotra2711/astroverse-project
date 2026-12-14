@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import "./SkyMap.css";
+import "./skymap.css";
 
 function SkyMap({ user }) {
   const navigate = useNavigate();

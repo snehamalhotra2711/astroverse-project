@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import "./ExploreSpace.css";
+import "./Explorespace.css";
 
 const ExploreContext = createContext(null);
 
