@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import PlanetCard from "./PlanetCard";
+import PlanetCard from "./Planetcard.jsx";
 import "./Dashboard.css";
 
 function Dashboard({ user: propUser, logout, addFavorite, removeFavorite }) {

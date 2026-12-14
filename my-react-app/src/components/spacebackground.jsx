@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import "./SpaceBackground.css";
+import "./spacebackground.css";
 
 function SpaceBackground() {
   const canvasRef = useRef(null);
