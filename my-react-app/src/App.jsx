@@ -34,7 +34,7 @@ import DailyHoroscope from "./components/Dailyhoroscope.jsx";
 import ZodiacSigns from "./components/zodiacSigns.jsx";
 import Birthchart from "./components/Birthchart.jsx";
 import Compatibility from "./components/Compatibility.jsx";
-import Login from "./components/Login.jsx";
+import Login from "./components/login.jsx";
 
 import "./App.css";
 
