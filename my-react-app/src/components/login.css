@@ -1,0 +1,301 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.loginPage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, #24104a 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #111b50 0%, transparent 35%),
+    #03030e;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.loginStars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, white, transparent),
+    radial-gradient(2px 2px at 100px 80px, #a78bfa, transparent),
+    radial-gradient(1px 1px at 200px 150px, white, transparent),
+    radial-gradient(2px 2px at 300px 40px, #818cf8, transparent);
+  background-size: 350px 220px;
+  animation: starsMove 18s linear infinite;
+}
+
+.stars2 {
+  background-size: 250px 180px;
+  opacity: 0.5;
+  animation-duration: 28s;
+  animation-direction: reverse;
+}
+
+.stars3 {
+  background-size: 450px 300px;
+  opacity: 0.3;
+  animation-duration: 35s;
+}
+
+@keyframes starsMove {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-220px);
+  }
+}
+
+.loginPlanet {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.planetOne {
+  width: 180px;
+  height: 180px;
+  top: 8%;
+  left: 5%;
+  background: radial-gradient(circle at 30% 30%, #c4b5fd, #6d28d9 45%, #160b38 75%);
+  box-shadow: 0 0 70px #7c3aed55;
+  opacity: 0.45;
+}
+
+.planetTwo {
+  width: 120px;
+  height: 120px;
+  bottom: 8%;
+  right: 7%;
+  background: radial-gradient(circle at 30% 30%, #93c5fd, #4338ca 55%, #080b2c);
+  box-shadow: 0 0 60px #6366f155;
+  opacity: 0.45;
+}
+
+.loginCard {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 850px;
+  padding: 55px 75px;
+  border: 1px solid #8b5cf655;
+  border-radius: 28px;
+  background: rgba(9, 9, 28, 0.88);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 70px #7c3aed20,
+    0 25px 80px #00000060;
+  text-align: center;
+}
+
+.loginLogo {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.loginCard h1 {
+  margin: 0;
+  font-size: 38px;
+  letter-spacing: 5px;
+  font-weight: 800;
+}
+
+.loginCard h1 span {
+  color: #a78bfa;
+}
+
+.loginSubtitle {
+  color: #a5a5c7;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+.loginDivider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0;
+  color: #a78bfa;
+}
+
+.loginDivider::before,
+.loginDivider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #8b5cf6);
+}
+
+.loginDivider::after {
+  background: linear-gradient(90deg, #8b5cf6, transparent);
+}
+
+.loginCard h2 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+
+.loginDescription {
+  max-width: 500px;
+  margin: 0 auto 30px;
+  color: #aaaac5;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.inputGroup {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 9px;
+  color: #d8d4f8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid #39335f;
+  border-radius: 12px;
+  outline: none;
+  background: #111126;
+  color: white;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputGroup input::placeholder {
+  color: #777791;
+}
+
+.inputGroup input:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px #8b5cf622;
+}
+
+.formError {
+  color: #fca5a5;
+  font-size: 14px;
+  text-align: left;
+  margin: 0 0 15px;
+}
+
+.loginSubmit {
+  width: 100%;
+  padding: 17px 20px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg, #6d28d9, #9333ea, #4f46e5);
+  box-shadow: 0 8px 25px #7c3aed40;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.loginSubmit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px #7c3aed70;
+}
+
+.buttonArrow {
+  font-size: 21px;
+}
+
+.loginBottom {
+  margin-top: 28px;
+  color: #7773a9;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.loginFeatures {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #ffffff12;
+}
+
+.loginFeatures div {
+  min-width: 100px;
+}
+
+.loginFeatures span {
+  font-size: 24px;
+}
+
+.loginFeatures p {
+  margin: 9px 0 0;
+  color: #aaaac5;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .loginPage {
+    padding: 25px 14px;
+  }
+
+  .loginCard {
+    max-width: 100%;
+    padding: 35px 22px;
+  }
+
+  .loginCard h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .loginCard h2 {
+    font-size: 23px;
+  }
+
+  .loginSubtitle {
+    letter-spacing: 2px;
+  }
+
+  .loginFeatures {
+    gap: 8px;
+  }
+
+  .loginFeatures div {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .loginFeatures p {
+    font-size: 10px;
+  }
+
+  .planetOne {
+    width: 100px;
+    height: 100px;
+  }
+
+  .planetTwo {
+    width: 80px;
+    height: 80px;
+  }
+}

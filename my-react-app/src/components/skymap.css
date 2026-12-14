@@ -1,0 +1,783 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ===== SKY PAGE ===== */
+
+.skyPage {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 15%, #21144c 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 75%, #111c42 0%, transparent 40%),
+    #03030d;
+}
+
+.skyPage *,
+.skyPage *::before,
+.skyPage *::after {
+  box-sizing: border-box;
+}
+
+.skyPage button,
+.skyPage input {
+  font-family: inherit;
+}
+
+.skyPage button {
+  cursor: pointer;
+  color: white;
+}
+
+/* ===== ANIMATED BACKGROUND ===== */
+
+.skyStars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white, transparent),
+    radial-gradient(2px 2px at 30% 70%, #a78bfa, transparent),
+    radial-gradient(2px 2px at 60% 30%, white, transparent),
+    radial-gradient(2px 2px at 80% 60%, #818cf8, transparent);
+  background-size: 180px 180px;
+  animation: skyDrift 60s linear infinite;
+}
+
+@keyframes skyDrift {
+  from { background-position: 0 0; }
+  to { background-position: 400px 500px; }
+}
+
+/* ===== NAVBAR ===== */
+
+.skyNavbar {
+  width: 100%;
+  min-height: 78px;
+  padding: 14px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5, 5, 22, .88);
+  border-bottom: 1px solid rgba(167, 139, 250, .2);
+  backdrop-filter: blur(18px);
+}
+
+.skyLogo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.skyLogo span {
+  color: #a78bfa;
+}
+
+.skyNavLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skyNavLinks button {
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 25px;
+  background: transparent;
+  color: #c5c2dd;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.skyNavLinks button:hover {
+  background: rgba(139, 92, 246, .2);
+  border-color: rgba(167, 139, 250, .3);
+  color: white;
+}
+
+.skyNavLinks .activeSky {
+  background: linear-gradient(120deg, #6d28d9, #4f46e5);
+  color: white;
+  box-shadow: 0 0 20px rgba(124, 58, 237, .3);
+}
+
+.skyPage .backButton {
+  padding: 11px 20px;
+  border: 1px solid rgba(167, 139, 250, .4);
+  border-radius: 11px;
+  background: linear-gradient(120deg, #6d28d9, #4f46e5);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.skyPage .backButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 25px rgba(124, 58, 237, .4);
+}
+
+/* ===== HEADER ===== */
+
+.skyHeader {
+  max-width: 950px;
+  margin: auto;
+  padding: 85px 20px 35px;
+  text-align: center;
+}
+
+.skyBadge {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 1px solid rgba(167, 139, 250, .4);
+  border-radius: 30px;
+  background: rgba(124, 58, 237, .15);
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.skyHeader h1 {
+  margin: 25px 0 18px;
+  color: white;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.skyHeader h1 span {
+  background: linear-gradient(90deg, #a78bfa, #818cf8, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skyHeader > p {
+  color: #aaa9c3;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.skyHeader .skyWelcome {
+  margin-top: 12px;
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+/* ===== SEARCH ===== */
+
+.skySearch {
+  width: min(570px, 90%);
+  min-height: 58px;
+  margin: 20px auto 55px;
+  padding: 7px 10px 7px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(167, 139, 250, .35);
+  border-radius: 15px;
+  background: rgba(17, 17, 43, .9);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
+}
+
+.skySearch:focus-within {
+  border-color: #a78bfa;
+  box-shadow: 0 0 25px rgba(139, 92, 246, .2);
+}
+
+.skySearch > span {
+  font-size: 18px;
+}
+
+.skySearch input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+.skySearch input::placeholder {
+  color: #85839e;
+}
+
+.skySearch button {
+  padding: 10px 16px;
+  border: 1px solid #7650c8;
+  border-radius: 9px;
+  background: #432078;
+  color: white;
+  font-size: 12px;
+}
+
+.skySearch button:hover {
+  background: #7c3aed;
+}
+
+/* ===== MAP CONTAINER ===== */
+
+.skyMapContainer {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto 100px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(167, 139, 250, .25);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .025);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, .3);
+}
+
+.mapTopBar {
+  min-height: 65px;
+  padding: 15px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+
+.mapTopBar strong {
+  color: white;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.mapInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #c4b5fd;
+  font-size: 12px;
+}
+
+/* ===== SKY MAP ===== */
+
+.skyMap {
+  width: 100%;
+  height: 550px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, rgba(80, 55, 160, .28), transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(34, 76, 160, .15), transparent 30%),
+    #030513;
+}
+
+.skyMap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(167, 139, 250, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, .06) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.constellationLine {
+  position: absolute;
+  height: 1px;
+  opacity: .5;
+  pointer-events: none;
+  transform-origin: left;
+  background: linear-gradient(90deg, transparent, #a78bfa, #67e8f9, transparent);
+}
+
+.line1 {
+  width: 30%;
+  left: 25%;
+  top: 30%;
+  transform: rotate(25deg);
+}
+
+.line2 {
+  width: 28%;
+  left: 35%;
+  top: 58%;
+  transform: rotate(-35deg);
+}
+
+.line3 {
+  width: 25%;
+  left: 55%;
+  top: 40%;
+  transform: rotate(20deg);
+}
+
+.line4 {
+  width: 30%;
+  left: 40%;
+  top: 20%;
+  transform: rotate(45deg);
+}
+
+/* ===== MAP STARS ===== */
+
+.mapStar {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: white;
+  white-space: nowrap;
+  transition: .3s;
+}
+
+.mapStar span {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  display: block;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px white, 0 0 25px #a78bfa;
+  animation: starPulse 2s infinite;
+}
+
+.mapStar small {
+  color: #e3dcff;
+  font-size: 11px;
+  text-shadow: 0 0 10px #8b5cf6;
+}
+
+.mapStar:hover {
+  background: rgba(139, 92, 246, .2);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+@keyframes starPulse {
+  0%, 100% { opacity: .7; }
+  50% { opacity: 1; }
+}
+
+.backgroundStar {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 9px #a78bfa;
+  pointer-events: none;
+  animation: starPulse 3s infinite;
+}
+
+.s1 { top: 12%; left: 12%; }
+.s2 { top: 80%; left: 15%; }
+.s3 { top: 18%; left: 55%; }
+.s4 { top: 85%; left: 42%; }
+.s5 { top: 10%; left: 82%; }
+.s6 { top: 65%; left: 90%; }
+.s7 { top: 40%; left: 8%; }
+.s8 { top: 50%; left: 95%; }
+.s9 { top: 75%; left: 70%; }
+.s10 { top: 25%; left: 35%; }
+.s11 { top: 90%; left: 82%; }
+.s12 { top: 8%; left: 68%; }
+
+.noStars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #c4b5fd;
+  font-size: 16px;
+}
+
+/* ===== CONSTELLATION SECTION ===== */
+
+.constellationSection {
+  width: 90%;
+  max-width: 1200px;
+  margin: 100px auto;
+}
+
+.sectionHeading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.sectionHeading > span {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.sectionHeading h2 {
+  margin: 18px 0;
+  color: white;
+  font-size: clamp(30px, 5vw, 45px);
+  font-weight: 900;
+}
+
+.sectionHeading p {
+  color: #aaa9c3;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.constellationGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.constellationCard {
+  min-width: 0;
+  min-height: 235px;
+  padding: 30px 22px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, .22);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(30, 24, 65, .9), rgba(10, 13, 35, .95));
+  transition: .3s;
+}
+
+.constellationCard:hover {
+  transform: translateY(-9px);
+  border-color: #8b5cf6;
+  box-shadow: 0 15px 40px rgba(91, 33, 182, .25);
+}
+
+.constellationCard > div {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.constellationCard h3 {
+  margin: 0 0 8px;
+  color: white;
+  font-size: 20px;
+}
+
+.constellationCard p {
+  color: #aaa6c5;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.constellationCard button {
+  padding: 11px 18px;
+  border: 1px solid rgba(167, 139, 250, .3);
+  border-radius: 9px;
+  background: linear-gradient(120deg, #7c3aed, #4f46e5);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.constellationCard button:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 20px rgba(139, 92, 246, .4);
+}
+
+/* ===== STAR MODAL ===== */
+
+.starModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 10, .82);
+  backdrop-filter: blur(10px);
+}
+
+.starModal {
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 38px;
+  border: 1px solid rgba(167, 139, 250, .35);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #191438, #090d23);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, .6);
+  text-align: center;
+  animation: modalAppear .3s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.closeStar {
+  position: absolute;
+  top: 17px;
+  right: 18px;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .08);
+  color: white;
+}
+
+.closeStar:hover {
+  background: #7c3aed;
+}
+
+.bigStar {
+  font-size: 55px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 15px #a78bfa);
+}
+
+.starType {
+  color: #a78bfa;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.starModal h2 {
+  color: white;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.starModal h3 {
+  color: #c4b5fd;
+  font-size: 15px;
+}
+
+.starModal > p {
+  color: #b7b5cd;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.starDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.starDetails > div {
+  padding: 15px 10px;
+  border-radius: 12px;
+  background: rgba(139, 92, 246, .12);
+  border: 1px solid rgba(167, 139, 250, .15);
+}
+
+.starDetails span,
+.starDetails strong {
+  display: block;
+}
+
+.starDetails span {
+  color: #a5a4c0;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.starDetails strong {
+  color: #e9ddff;
+  font-size: 12px;
+}
+
+.starModal .favoriteStarButton {
+  width: 100%;
+}
+
+/* ===== FOOTER ===== */
+
+.skyFooter {
+  padding: 35px 20px;
+  text-align: center;
+  background: rgba(5, 6, 22, .9);
+  border-top: 1px solid rgba(167, 139, 250, .18);
+}
+
+.skyFooter > div {
+  color: white;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.skyFooter strong {
+  color: #c4b5fd;
+}
+
+.skyFooter p {
+  color: #9290ad;
+  font-size: 13px;
+  margin: 12px 0 20px;
+}
+
+.skyFooter button {
+  padding: 11px 22px;
+  border: 1px solid rgba(167, 139, 250, .4);
+  border-radius: 10px;
+  background: rgba(124, 58, 237, .15);
+  color: #c4b5fd;
+  transition: .3s;
+}
+
+.skyFooter button:hover {
+  background: #6d28d9;
+  color: white;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .constellationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skyNavbar {
+    padding: 14px 4%;
+  }
+
+  .skyMap {
+    height: 450px;
+  }
+}
+
+@media (max-width: 600px) {
+  .skyNavbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .skyLogo {
+    width: 100%;
+    text-align: center;
+  }
+
+  .skyNavLinks {
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .skyNavLinks button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .skyNavbar > .backButton {
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+
+  .skyHeader {
+    padding: 55px 18px 30px;
+  }
+
+  .skyHeader h1 {
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .skyHeader > p {
+    font-size: 13px;
+  }
+
+  .skySearch {
+    margin: 20px auto 40px;
+  }
+
+  .skyMapContainer {
+    width: 94%;
+    margin-bottom: 65px;
+  }
+
+  .skyMap {
+    height: 370px;
+  }
+
+  .mapTopBar {
+    padding: 13px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mapInfo {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .mapStar {
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .mapStar small {
+    font-size: 8px;
+  }
+
+  .mapStar span {
+    width: 8px;
+    height: 8px;
+  }
+
+  .constellationSection {
+    margin: 65px auto;
+  }
+
+  .constellationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .starModal {
+    padding: 30px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skyStars,
+  .backgroundStar,
+  .mapStar span {
+    animation: none;
+  }
+
+  .skyPage *,
+  .skyPage *::before,
+  .skyPage *::after {
+    scroll-behavior: auto;
+    transition-duration: .01ms;
+  }
+}

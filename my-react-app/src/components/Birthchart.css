@@ -1,0 +1,348 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.birthChartPage {
+  min-height: 100vh;
+  padding: 35px 20px;
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(109, 74, 255, 0.17), transparent 35%),
+    radial-gradient(circle at 90% 80%, rgba(147, 51, 234, 0.12), transparent 35%),
+    #050510;
+}
+
+.birthChartContainer {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-block;
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: white;
+}
+
+.birthChartHeader {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.birthChartHeader .eyebrow {
+  color: #b9a7ff;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.birthChartHeader h1 {
+  margin: 14px 0;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 800;
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.birthChartHeader > p:last-child {
+  color: #b8b5cb;
+  line-height: 1.8;
+}
+
+.birthChartCard {
+  width: 100%;
+  padding: 32px;
+  background: rgba(16, 14, 34, 0.94);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.birthChartCard h2 {
+  margin: 5px 0 24px;
+  color: #e9ddff;
+  font-size: 21px;
+}
+
+.birthChartCard .sectionHeading {
+  margin-top: 32px;
+}
+
+.birthChartCard label {
+  display: block;
+  margin: 12px 0 8px;
+  color: #d6d1e8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.birthChartCard input,
+.birthChartCard textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 18px;
+  border: 1px solid #49416d;
+  border-radius: 11px;
+  outline: none;
+  background: #151329;
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.birthChartCard input:focus,
+.birthChartCard textarea:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+}
+
+.birthChartCard input::placeholder,
+.birthChartCard textarea::placeholder {
+  color: #85809e;
+}
+
+.birthChartCard input[type="date"],
+.birthChartCard input[type="time"] {
+  color-scheme: dark;
+}
+
+.birthChartCard textarea {
+  min-height: 120px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.suggestedQuestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+
+.suggestedQuestions button {
+  padding: 12px 15px;
+  border: 1px solid #59428e;
+  border-radius: 10px;
+  background: rgba(109, 74, 255, 0.12);
+  color: #e3d9ff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.suggestedQuestions button:hover:not(:disabled) {
+  background: #6d4aff;
+  transform: translateY(-2px);
+}
+
+.suggestedQuestions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submitButton {
+  display: block;
+  width: 100%;
+  padding: 15px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #6d4aff, #9333ea);
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(109, 74, 255, 0.35);
+}
+
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.aiError {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  border-radius: 10px;
+  background: rgba(127, 29, 29, 0.25);
+  color: #ffb4c0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.astrologyAnswer {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(109, 74, 255, 0.14), rgba(147, 51, 234, 0.08));
+  animation: answerAppear 0.4s ease;
+}
+
+.astrologyAnswer h2 {
+  margin-top: 0;
+  color: #c4b5fd;
+}
+
+.aiResponseText {
+  color: #e9e4ff;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.disclaimer {
+  margin-top: 18px;
+  color: #aaa3c6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.birthChartFooter {
+  padding: 25px 0 5px;
+  text-align: center;
+}
+
+.birthChartFooter p {
+  color: #81799f;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@keyframes answerAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .birthChartPage {
+    padding: 24px 12px;
+  }
+
+  .birthChartHeader {
+    margin: 24px 0;
+  }
+
+  .birthChartHeader h1 {
+    font-size: 35px;
+  }
+
+  .birthChartCard {
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+
+  .birthChartCard h2 {
+    font-size: 19px;
+  }
+
+  .suggestedQuestions {
+    flex-direction: column;
+  }
+
+  .suggestedQuestions button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .astrologyAnswer {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astrologyAnswer,
+  .birthChartCard input,
+  .birthChartCard textarea,
+  .suggestedQuestions button,
+  .submitButton,
+  .backLink {
+    animation: none;
+    transition: none;
+  }
+}
+.ai-robot {
+  text-align: center;
+  margin: 25px auto;
+}
+
+.ai-robot img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  animation: robotFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #8b5cf6);
+}
+
+.ai-robot p {
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+.ai-robot.thinking img {
+  animation: robotThink 0.7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 30px #a855f7);
+}
+
+.ai-robot.speaking img {
+  animation: robotSpeak 0.35s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 35px #7c3aed);
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes robotThink {
+  from { transform: scale(1); }
+  to { transform: scale(1.06) rotate(2deg); }
+}
+
+@keyframes robotSpeak {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+.ai-robot img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #8b5cf6);
+  transition: filter 0.3s ease;
+}
+
+.ai-robot.speaking img {
+  animation: robotSpeak 0.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 35px #a855f7);
+}
+
+@keyframes robotSpeak {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.06);
+  }
+}

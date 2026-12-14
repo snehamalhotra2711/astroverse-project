@@ -1,0 +1,267 @@
+/* ASTROVERS ASTROLOGY PAGE */
+
+.astrology-page {
+  min-height: 100vh;
+  width: 100%;
+  padding-bottom: 80px;
+  box-sizing: border-box;
+  color: #fff;
+  background: radial-gradient(
+    circle at 20% 10%,
+    #241052 0%,
+    #09051c 35%,
+    #02030d 75%
+  );
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.astrology-header {
+  width: 100%;
+  min-height: 80px;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(3, 7, 25, 0.75);
+  backdrop-filter: blur(18px);
+}
+
+.astrology-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.astrology-logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22px;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.6);
+}
+
+.astrology-logo-title {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.astrology-logo-title span {
+  color: #a78bfa;
+}
+
+.astrology-logo-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.astrology-back-button {
+  padding: 10px 18px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 25px;
+  background: rgba(139, 92, 246, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.astrology-back-button:hover {
+  background: rgba(139, 92, 246, 0.3);
+  transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.astrology-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 30px;
+  text-align: center;
+}
+
+.astrology-badge {
+  display: inline-block;
+  padding: 9px 17px;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 30px;
+  background: rgba(139, 92, 246, 0.1);
+  color: #c4b5fd;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.astrology-title {
+  margin-top: 30px;
+  font-size: clamp(45px, 6vw, 75px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  font-weight: 800;
+}
+
+.astrology-title span {
+  color: #a78bfa;
+  background: linear-gradient(90deg, #a78bfa, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.astrology-description {
+  max-width: 650px;
+  margin: 25px auto;
+  color: #94a3b8;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* ASTROLOGY CARDS */
+
+.astrology-grid {
+  margin-top: 65px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.astrology-card {
+  min-height: 280px;
+  padding: 30px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.astrology-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(167, 139, 250, 0.6);
+  background: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 15px 40px rgba(79, 70, 229, 0.15);
+}
+
+.astrology-card:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+.astrology-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.astrology-card:hover .astrology-icon {
+  transform: scale(1.12);
+}
+
+.astrology-card h2 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.astrology-card p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.astrology-card-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .astrology-main {
+    padding: 70px 22px;
+  }
+
+  .astrology-title {
+    letter-spacing: -2px;
+  }
+
+  .astrology-grid {
+    margin-top: 45px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .astrology-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .astrology-header {
+    padding: 15px 18px;
+  }
+
+  .astrology-logo-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .astrology-logo-title {
+    font-size: 16px;
+  }
+
+  .astrology-logo-subtitle {
+    font-size: 7px;
+  }
+
+  .astrology-back-button {
+    padding: 9px 13px;
+  }
+
+  .astrology-main {
+    padding: 55px 18px;
+  }
+
+  .astrology-title {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .astrology-description {
+    font-size: 14px;
+  }
+
+  .astrology-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .astrology-card {
+    min-height: 240px;
+  }
+}

@@ -1,0 +1,339 @@
+
+/* ===== ASTROVERSE ZODIAC SIGNS ===== */
+
+.zodiac-page {
+  min-height: 100vh;
+  padding: 40px 5%;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at top, #182b70, transparent 45%),
+    #050817;
+  font-family: inherit;
+}
+
+.zodiac-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Back Button */
+.zodiac-back {
+  padding: 12px 18px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  border-radius: 10px;
+  background: rgba(79, 70, 229, 0.15);
+  color: #ddd6fe;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.zodiac-back:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  transform: translateX(-4px);
+}
+
+/* Header */
+.zodiac-header {
+  margin: 45px auto 50px;
+  text-align: center;
+}
+
+.zodiac-subtitle {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.zodiac-header h1 {
+  margin: 18px 0;
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 800;
+  background: linear-gradient(90deg, #c4b5fd, #e9d5ff, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.zodiac-header > p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #b8c4e8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Search and Filter */
+.zodiac-controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.zodiac-controls input,
+.zodiac-controls select {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(16, 21, 45, 0.95);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.zodiac-controls input {
+  flex: 1;
+}
+
+.zodiac-controls input::placeholder {
+  color: #929bb9;
+}
+
+.zodiac-controls input:focus,
+.zodiac-controls select:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.zodiac-controls select {
+  cursor: pointer;
+}
+
+.zodiac-controls select option {
+  background: #10152d;
+  color: #ffffff;
+}
+
+/* Result Count */
+.zodiac-count {
+  margin: 22px 0;
+  color: #b8c4e8;
+  font-size: 13px;
+}
+
+/* Zodiac Cards Grid */
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Individual Card */
+.zodiac-card {
+  min-width: 0;
+  padding: 30px 24px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.025)
+  );
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: zodiacAppear 0.5s ease both;
+}
+
+.zodiac-card:hover {
+  transform: translateY(-8px);
+  border-color: #8b5cf6;
+  box-shadow: 0 18px 40px rgba(79, 70, 229, 0.2);
+  background: rgba(109, 74, 255, 0.1);
+}
+
+/* Zodiac Symbol */
+.zodiac-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 24px;
+  background: rgba(124, 58, 237, 0.15);
+  color: #c4b5fd;
+  font-size: 50px;
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.12);
+  transition: 0.3s ease;
+}
+
+.zodiac-card:hover .zodiac-symbol {
+  transform: scale(1.08) rotate(3deg);
+  background: rgba(124, 58, 237, 0.25);
+}
+
+/* Sign Name */
+.zodiac-card h2 {
+  margin: 10px 0;
+  color: #f5f3ff;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+/* Date */
+.zodiac-date {
+  margin: 12px 0 18px;
+  color: #b8c4e8;
+  font-size: 13px;
+}
+
+/* Element Badge */
+.zodiac-element {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 25px;
+  background: rgba(124, 58, 237, 0.12);
+  color: #d8ccff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Optional Description */
+.zodiac-description {
+  margin: 18px 0 0;
+  color: #b8c4e8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* No Results */
+.zodiac-empty {
+  margin-top: 30px;
+  padding: 40px 20px;
+  border: 1px dashed rgba(167, 139, 250, 0.4);
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.zodiac-empty h2 {
+  color: #e9d5ff;
+}
+
+.zodiac-empty p {
+  color: #b8c4e8;
+  line-height: 1.7;
+}
+
+.zodiac-empty button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #4f46e5, #9333ea);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.zodiac-empty button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* Keyboard Accessibility */
+.zodiac-back:focus-visible,
+.zodiac-empty button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+.zodiac-controls input:focus-visible,
+.zodiac-controls select:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Animation */
+@keyframes zodiacAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .zodiac-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .zodiac-page {
+    padding: 30px 4%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+  .zodiac-page {
+    padding: 22px 15px;
+  }
+
+  .zodiac-header {
+    margin: 35px auto;
+  }
+
+  .zodiac-header h1 {
+    font-size: 34px;
+  }
+
+  .zodiac-header > p {
+    font-size: 13px;
+  }
+
+  .zodiac-controls {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .zodiac-controls input,
+  .zodiac-controls select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .zodiac-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .zodiac-card {
+    padding: 26px 20px;
+  }
+
+  .zodiac-symbol {
+    width: 75px;
+    height: 75px;
+    font-size: 44px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .zodiac-card,
+  .zodiac-symbol,
+  .zodiac-back,
+  .zodiac-empty button {
+    animation: none;
+    transition: none;
+  }
+}

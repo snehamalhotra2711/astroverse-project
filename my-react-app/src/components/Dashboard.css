@@ -1,0 +1,1508 @@
+
+/* ========================================
+   ASTROVERSE DASHBOARD
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #050610;
+  --panel: rgba(15, 18, 39, 0.88);
+  --panel-light: rgba(24, 27, 55, 0.78);
+  --border: rgba(148, 163, 255, 0.14);
+  --text: #f4f5ff;
+  --muted: #969bbd;
+  --purple: #8b5cf6;
+  --blue: #38bdf8;
+  --pink: #ec4899;
+  --orange: #fb923c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
+.dashboard {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 0%, #17133b 0%, transparent 38%),
+    radial-gradient(ellipse at 0% 80%, #101b38 0%, transparent 35%),
+    #050610;
+}
+
+/* ========================================
+   STAR BACKGROUND
+======================================== */
+
+.dashboardStars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 110px 180px, #a5b4fc 50%, transparent 100%),
+    radial-gradient(2px 2px at 200px 100px, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 280px 240px, #c4b5fd 50%, transparent 100%),
+    radial-gradient(2px 2px at 350px 70px, #ffffff 50%, transparent 100%);
+  background-size: 400px 300px;
+  animation: starDrift 100s linear infinite;
+}
+
+.dashboardStars.starsLayer2 {
+  opacity: 0.25;
+  background-size: 270px 230px;
+  background-position: 80px 120px;
+  animation-duration: 140s;
+}
+
+.dashboardStars.starsLayer3 {
+  opacity: 0.18;
+  background-size: 520px 420px;
+  background-position: 180px 40px;
+  animation-duration: 180s;
+}
+
+@keyframes starDrift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-300px);
+  }
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+  width: 255px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px 20px;
+  background: rgba(7, 8, 23, 0.94);
+  border-right: 1px solid var(--border);
+  backdrop-filter: blur(22px);
+  overflow-y: auto;
+}
+
+.dashboardLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 32px;
+}
+
+.dashboardLogoIcon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 24px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.35);
+}
+
+.dashboardLogo h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.dashboardLogo h2 span {
+  color: #a78bfa;
+}
+
+.dashboardLogo small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.sidebarTitle {
+  padding: 0 12px;
+  margin-bottom: 13px;
+  color: #777da4;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.sidebarMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebarItem {
+  width: 100%;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #a5a9c7;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.25s ease;
+}
+
+.sidebarItem:hover {
+  color: white;
+  background: rgba(139, 92, 246, 0.09);
+  border-color: rgba(139, 92, 246, 0.15);
+  transform: translateX(3px);
+}
+
+.sidebarItem.active {
+  color: white;
+  background: linear-gradient(
+    100deg,
+    rgba(99, 102, 241, 0.25),
+    rgba(139, 92, 246, 0.09)
+  );
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: inset 3px 0 #a78bfa;
+}
+
+.sidebarIcon {
+  width: 22px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.sidebarBottom {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-top: 1px solid var(--border);
+}
+
+.logoutSidebar:hover {
+  color: #fb7185;
+  background: rgba(244, 63, 94, 0.1);
+}
+
+/* ========================================
+   MAIN AREA AND NAVBAR
+======================================== */
+
+.dashboardMain {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  margin-left: 255px;
+}
+
+.dashboardNavbar {
+  min-height: 86px;
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 34px;
+  background: rgba(5, 6, 16, 0.82);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(22px);
+}
+
+.dashboardSearch {
+  width: min(390px, 45%);
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(20, 23, 48, 0.85);
+  color: var(--muted);
+}
+
+.dashboardSearch input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+}
+
+.dashboardSearch input::placeholder {
+  color: #777d9d;
+}
+
+.searchShortcut {
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.dashboardActions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.notificationButton {
+  width: 39px;
+  height: 39px;
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--panel);
+  font-size: 17px;
+}
+
+.notificationButton span {
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border-radius: 50%;
+  background: #f472b6;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userAvatar,
+.largeUserAvatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1, #c084fc);
+}
+
+.userAvatar {
+  width: 39px;
+  height: 39px;
+  font-size: 15px;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userInfo strong {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.userInfo small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.logoutButton {
+  padding: 9px 13px;
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  border-radius: 9px;
+  background: rgba(244, 63, 94, 0.08);
+  color: #fda4af;
+  font-size: 11px;
+  transition: 0.2s;
+}
+
+.logoutButton:hover {
+  background: rgba(244, 63, 94, 0.2);
+}
+
+/* ========================================
+   PAGE CONTENT
+======================================== */
+
+.dashboardContent {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 32px 34px 50px;
+}
+
+.welcomeSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 26px;
+}
+
+.dashboardBadge {
+  display: inline-block;
+  margin-bottom: 13px;
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.welcomeSection h1 {
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.welcomeSection h1 span {
+  color: #a78bfa;
+}
+
+.welcomeSection p {
+  max-width: 580px;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.currentTime {
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.currentTime span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.currentTime strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  color: #c4b5fd;
+}
+
+.currentTime small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* ========================================
+   USER CARD
+======================================== */
+
+.userWelcomeCard {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 25px;
+  padding: 19px 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(
+    110deg,
+    rgba(79, 70, 229, 0.13),
+    rgba(18, 20, 43, 0.8)
+  );
+}
+
+.largeUserAvatar {
+  width: 57px;
+  height: 57px;
+  font-size: 23px;
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.18);
+}
+
+.userWelcomeCard span {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.userWelcomeCard h3 {
+  margin-top: 5px;
+  font-size: 17px;
+}
+
+.userWelcomeCard p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   SPACE HERO
+======================================== */
+
+.spaceHeroCard {
+  min-height: 285px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 25px;
+  padding: 35px 38px;
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 78% 55%, rgba(124, 58, 237, 0.24), transparent 38%),
+    linear-gradient(115deg, #14152f, #0d1025 65%, #191137);
+}
+
+.spaceHeroCard::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: 5%;
+  top: -30%;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.09);
+  filter: blur(35px);
+}
+
+.heroPlanet {
+  position: absolute;
+  right: 13%;
+  top: 50%;
+  z-index: 1;
+  font-size: clamp(100px, 12vw, 175px);
+  transform: translateY(-50%);
+  filter: drop-shadow(0 0 30px rgba(96, 165, 250, 0.3));
+  animation: planetFloat 6s ease-in-out infinite;
+}
+
+@keyframes planetFloat {
+  0%, 100% {
+    transform: translateY(-50%);
+  }
+
+  50% {
+    transform: translateY(calc(-50% - 13px));
+  }
+}
+
+.heroOrbit {
+  width: 260px;
+  height: 100px;
+  position: absolute;
+  top: 50%;
+  right: 7%;
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbitA {
+  transform: translateY(-50%) rotate(-25deg);
+}
+
+.orbitB {
+  transform: translateY(-50%) rotate(35deg);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.spaceHeroContent {
+  max-width: 58%;
+  position: relative;
+  z-index: 2;
+}
+
+.spaceHeroContent > span {
+  color: #c4b5fd;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.spaceHeroContent h2 {
+  margin-top: 15px;
+  font-size: clamp(27px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.spaceHeroContent p {
+  max-width: 450px;
+  margin-top: 13px;
+  color: #a5a9c7;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 22px;
+}
+
+.exploreButton,
+.watchButton {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.exploreButton {
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  box-shadow: 0 5px 20px rgba(99, 102, 241, 0.2);
+}
+
+.exploreButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.35);
+}
+
+.watchButton {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e0e3ff;
+}
+
+.watchButton:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.statCard {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 19px 16px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--panel);
+  transition: 0.25s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  background: var(--panel-light);
+}
+
+.statIcon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+.statIcon.blue {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.statIcon.purple {
+  background: rgba(139, 92, 246, 0.15);
+}
+
+.statIcon.pink {
+  background: rgba(236, 72, 153, 0.13);
+}
+
+.statIcon.orange {
+  background: rgba(251, 146, 60, 0.13);
+}
+
+.statCard > div:last-child {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.statCard small {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.6px;
+}
+
+.statCard strong {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(17px, 1.8vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.statCard span {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.statCard .positive {
+  color: #86efac;
+}
+
+/* ========================================
+   DASHBOARD GRID AND PANELS
+======================================== */
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 22px;
+  margin-bottom: 25px;
+  align-items: stretch;
+}
+
+.dashboardPanel,
+.eventsPanel {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  backdrop-filter: blur(15px);
+  scroll-margin-top: 105px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.panelHeader > div > span,
+.panelHeader > span {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.panelHeader h2 {
+  margin-top: 7px;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.panelHeader > button {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.08);
+  color: #c4b5fd;
+  font-size: 10px;
+  transition: 0.2s;
+}
+
+.panelHeader > button:hover {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+/* ========================================
+   PLANET CARDS
+======================================== */
+
+.planetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.planetGrid > * {
+  min-width: 0;
+}
+
+.planetGrid > div {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: 0.25s ease;
+}
+
+.planetGrid > div:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  transform: translateY(-3px);
+}
+
+/* Common possible PlanetCard class names */
+.planetCard {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: 0.25s ease;
+}
+
+.planetCard:hover {
+  border-color: rgba(139, 92, 246, 0.45);
+  transform: translateY(-3px);
+}
+
+.planetCard h3,
+.planetCard h4 {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.planetCard p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.planetCard .planetIcon {
+  font-size: 35px;
+}
+
+/* ========================================
+   ASTROLOGY AND ZODIAC
+======================================== */
+
+.astrologyPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.zodiacCircle {
+  width: 175px;
+  height: 175px;
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  margin: 5px auto 23px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(139, 92, 246, 0.15), transparent 65%);
+  box-shadow:
+    0 0 25px rgba(139, 92, 246, 0.08),
+    inset 0 0 25px rgba(139, 92, 246, 0.06);
+}
+
+.zodiacCircle::before,
+.zodiacCircle::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  border-radius: 50%;
+}
+
+.zodiacCircle::after {
+  inset: 32px;
+  border-color: rgba(167, 139, 250, 0.17);
+}
+
+.zodiacCenter {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: #f0abfc;
+  font-size: 39px;
+  text-shadow: 0 0 20px rgba(192, 132, 252, 0.7);
+}
+
+.zodiac {
+  width: 28px;
+  height: 28px;
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 50%;
+  background: #17142f;
+  color: #ddd6fe;
+  font-size: 15px;
+}
+
+.z1 { top: 7px; left: 73px; }
+.z2 { top: 27px; right: 23px; }
+.z3 { top: 72px; right: 5px; }
+.z4 { right: 23px; bottom: 26px; }
+.z5 { bottom: 7px; left: 73px; }
+.z6 { bottom: 26px; left: 22px; }
+.z7 { top: 72px; left: 5px; }
+.z8 { top: 27px; left: 22px; }
+
+.horoscopeText {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.055);
+}
+
+.horoscopeText > span {
+  color: #d8b4fe;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.horoscopeText > p {
+  margin-top: 10px;
+  color: #b6bad4;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.horoscopeStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.horoscopeStats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.horoscopeStats small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.horoscopeStats strong {
+  color: #c4b5fd;
+  font-size: 15px;
+}
+
+/* ========================================
+   SPACE EVENTS
+======================================== */
+
+.eventsPanel {
+  margin-bottom: 25px;
+}
+
+.eventList {
+  display: flex;
+  flex-direction: column;
+}
+
+.eventItem {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 17px 5px;
+  border-bottom: 1px solid rgba(148, 163, 255, 0.09);
+  transition: 0.2s;
+}
+
+.eventItem:last-child {
+  border-bottom: 0;
+}
+
+.eventItem:hover {
+  background: rgba(139, 92, 246, 0.04);
+}
+
+.eventDate {
+  width: 47px;
+  min-width: 47px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.09);
+}
+
+.eventDate strong {
+  font-size: 17px;
+}
+
+.eventDate span {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.eventIcon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 22px;
+}
+
+.eventInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.eventInfo strong {
+  font-size: 12px;
+}
+
+.eventInfo p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.eventTag {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.09);
+  color: #c4b5fd;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* ========================================
+   RESPONSIVE: TABLETS
+======================================== */
+
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 225px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .dashboardMain {
+    margin-left: 225px;
+  }
+
+  .dashboardNavbar {
+    padding-right: 23px;
+    padding-left: 23px;
+  }
+
+  .dashboardContent {
+    padding-right: 23px;
+    padding-left: 23px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .astrologyPanel {
+    min-height: 0;
+  }
+}
+
+/* ========================================
+   RESPONSIVE: SMALL TABLETS
+======================================== */
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 75px;
+    align-items: center;
+    padding: 20px 9px;
+  }
+
+  .dashboardLogo {
+    justify-content: center;
+    padding: 0 0 27px;
+  }
+
+  .dashboardLogoIcon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .dashboardLogo > div:last-child,
+  .sidebarTitle,
+  .sidebarItem > span:last-child {
+    display: none;
+  }
+
+  .sidebarMenu {
+    width: 100%;
+  }
+
+  .sidebarItem {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .sidebarIcon {
+    width: auto;
+    font-size: 19px;
+  }
+
+  .sidebarBottom {
+    width: 100%;
+  }
+
+  .dashboardMain {
+    margin-left: 75px;
+  }
+
+  .dashboardNavbar {
+    padding: 15px 18px;
+  }
+
+  .dashboardActions {
+    gap: 10px;
+  }
+
+  .userInfo,
+  .userProfile > span,
+  .logoutButton {
+    display: none;
+  }
+
+  .spaceHeroCard {
+    padding: 28px;
+  }
+
+  .heroPlanet {
+    right: 4%;
+    opacity: 0.65;
+  }
+
+  .heroOrbit {
+    right: -5%;
+  }
+
+  .spaceHeroContent {
+    max-width: 75%;
+  }
+}
+
+/* ========================================
+   RESPONSIVE: MOBILE
+======================================== */
+
+@media (max-width: 560px) {
+  .sidebar {
+    width: 59px;
+    padding: 15px 5px;
+  }
+
+  .dashboardLogoIcon {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .sidebarItem {
+    min-height: 42px;
+  }
+
+  .dashboardMain {
+    margin-left: 59px;
+  }
+
+  .dashboardNavbar {
+    min-height: 69px;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .dashboardSearch {
+    width: 100%;
+    min-height: 39px;
+    gap: 7px;
+    padding: 0 9px;
+  }
+
+  .dashboardSearch input {
+    font-size: 11px;
+  }
+
+  .searchShortcut {
+    display: none;
+  }
+
+  .dashboardActions {
+    gap: 7px;
+  }
+
+  .notificationButton {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+  }
+
+  .userAvatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dashboardContent {
+    padding: 22px 12px 35px;
+  }
+
+  .welcomeSection {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .welcomeSection h1 {
+    font-size: 24px;
+  }
+
+  .welcomeSection p {
+    font-size: 11px;
+  }
+
+  .currentTime {
+    width: 100%;
+    align-items: flex-start;
+    padding: 12px 15px;
+  }
+
+  .currentTime strong {
+    font-size: 17px;
+  }
+
+  .userWelcomeCard {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .largeUserAvatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .userWelcomeCard h3 {
+    font-size: 14px;
+  }
+
+  .userWelcomeCard p {
+    font-size: 10px;
+  }
+
+  .spaceHeroCard {
+    min-height: 330px;
+    align-items: flex-start;
+    padding: 25px 19px;
+  }
+
+  .spaceHeroContent {
+    max-width: 100%;
+  }
+
+  .spaceHeroContent h2 {
+    max-width: 290px;
+    font-size: 28px;
+  }
+
+  .spaceHeroContent p {
+    max-width: 280px;
+    font-size: 11px;
+  }
+
+  .heroPlanet {
+    right: 0;
+    top: auto;
+    bottom: -30px;
+    font-size: 100px;
+    opacity: 0.22;
+    transform: none;
+  }
+
+  .heroOrbit {
+    display: none;
+  }
+
+  .statsGrid {
+    gap: 10px;
+  }
+
+  .statCard {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 11px;
+    padding: 13px 10px;
+  }
+
+  .statIcon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .statCard strong {
+    font-size: 18px;
+  }
+
+  .statCard small {
+    font-size: 8px;
+  }
+
+  .dashboardPanel,
+  .eventsPanel {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .panelHeader {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .panelHeader h2 {
+    font-size: 16px;
+  }
+
+  .panelHeader > button {
+    padding: 7px;
+    font-size: 9px;
+  }
+
+  .planetGrid {
+    gap: 9px;
+  }
+
+  .planetCard {
+    padding: 11px;
+  }
+
+  .zodiacCircle {
+    width: 155px;
+    height: 155px;
+  }
+
+  .z1 { left: 63px; }
+  .z5 { left: 63px; }
+  .z2 { right: 18px; }
+  .z4 { right: 18px; }
+  .z6 { left: 17px; }
+  .z8 { left: 17px; }
+
+  .eventItem {
+    gap: 9px;
+    padding: 13px 0;
+  }
+
+  .eventDate {
+    width: 38px;
+    min-width: 38px;
+    min-height: 43px;
+  }
+
+  .eventDate strong {
+    font-size: 14px;
+  }
+
+  .eventIcon {
+    width: 31px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .eventInfo strong {
+    font-size: 10px;
+  }
+
+  .eventInfo p {
+    font-size: 9px;
+  }
+
+  .eventTag {
+    padding: 5px;
+    font-size: 7px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Planet cards */
+.planetCard {
+  min-width: 0;
+  padding: 18px;
+  color: #ffffff;
+  background: rgba(22, 22, 43, 0.95);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.planetCard:hover {
+  transform: translateY(-3px);
+  border-color: #8b5cf6;
+}
+
+.planetIcon {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.planetCard h3 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.planetCard p {
+  margin: 0 0 14px;
+  color: #bdb8d6;
+  font-size: 12px;
+}
+
+/* Add/remove favorite button */
+.favoriteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6) !important;
+  border: 1px solid rgba(167, 139, 250, 0.5) !important;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.favoriteButton:hover {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa) !important;
+  transform: translateY(-2px);
+}
+
+.favoriteButton.isFavorite {
+  color: #ddd6fe !important;
+  background: rgba(109, 40, 217, 0.2) !important;
+  border-color: #a78bfa !important;
+}
+
+/* Ensure dashboard buttons do not inherit browser defaults */
+.dashboard button {
+  font-family: inherit;
+}
+
+.dashboard button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Keep sidebar sections accessible while scrolling */
+.dashboardContent section,
+.dashboardContent > div[id] {
+  scroll-margin-top: 24px;
+}
